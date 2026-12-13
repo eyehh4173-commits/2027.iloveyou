@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى حبيبتي | 2027</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:radial-gradient(circle at top,#1b2735 0%,#090a0f 100%);color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.bg-shapes{position:fixed;width:100%;height:100%;overflow:hidden;z-index:0;opacity:.3}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);animation:float 10s infinite alternate}
+.s1{width:300px;height:300px;background:#ff2a6d;top:-50px;right:-50px}
+.s2{width:350px;height:350px;background:#05d9e8;bottom:-50px;left:-50px;animation-delay:3s}
+@keyframes float{0%{transform:translateY(0) scale(1)}100%{transform:translateY(40px) scale(1.1)}}
+.container{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.15);border-radius:25px;padding:35px 25px;box-shadow:0 15px 35px rgba(0,0,0,.5);text-align:center;width:100%;max-width:750px;transition:.5s}
+#login-screen{max-width:420px}
+.hat{font-size:55px;display:inline-block;animation:bounce 2s infinite;margin-bottom:10px}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-10px) rotate(10deg)}}
+h1{font-size:28px;margin-bottom:10px;background:linear-gradient(45deg,#ff758c,#ff7eb3,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+input{width:100%;padding:14px;margin:20px 0 15px;border-radius:15px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:18px;text-align:center;outline:none;transition:.3s}
+input:focus{border-color:#ff758c;box-shadow:0 0 15px rgba(255,117,140,.4)}
+button{background:linear-gradient(45deg,#ff2a6d,#ff758c);color:#fff;border:none;padding:12px 35px;border-radius:15px;font-size:18px;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 5px 15px rgba(255,42,109,.4)}
+button:hover{transform:scale(1.05)}
+.error{color:#ff4d4d;font-size:14px;margin-top:10px;display:none}
+#main-screen{display:none;animation:fadeIn 1.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.decorations{font-size:26px;letter-spacing:10px;margin-bottom:15px}
+.counters-wrapper{margin:25px 0}
+.counter-title{font-size:16px;color:#ffd700;margin-bottom:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:450px;margin:0 auto}
+.box{background:rgba(0,0,0,.35);border:1px solid rgba(255,215,0,.25);border-radius:15px;padding:12px 5px}
+.box span{display:block;font-size:26px;font-weight:900;color:#ff7eb3;transition:.3s}
+.box small{font-size:13px;color:#ccc}
+.message-box{background:rgba(0,0,0,.25);border-radius:20px;padding:25px;margin-top:25px;text-align:right;line-height:2;font-size:16px;color:#f1f1f1;border-right:4px solid #ff758c;max-height:420px;overflow-y:auto}
+.message-box::-webkit-scrollbar{width:6px}
+.message-box::-webkit-scrollbar-thumb{background:#ff758c;border-radius:10px}
+.message-box p{margin-bottom:15px}
+.signature{margin-top:25px;text-align:left;font-size:22px;font-weight:900;color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.4)}
+@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}.box span{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
+<canvas id="snow"></canvas>
+
+<div class="container">
+  <div id="login-screen" class="glass">
+    <div class="hat">🎅</div>
+    <h1>كل سنة وإنتي معايا</h1>
+    <p style="color:#ddd;font-size:15px">اكتبي كلمة السر عشان تشوفي هديتك قبل السنة الجديدة</p>
+    <input type="password" id="pass" placeholder="اكتبي الباسورد هنا..." onkeypress="if(event.key==='Enter')checkPass()">
+    <button onclick="checkPass()">افتحي قلبي ❤️</button>
+    <div id="err" class="error">الباسورد غلط يا روحي.. جربي تاني 😉</div>
+  </div>
+
+  <div id="main-screen" class="glass">
+    <div class="decorations">🎄 ✨ 🎅 🥂 ✨ 🎄</div>
+    <h1>حكايتنا مكملة للسنة الجديدة 2027</h1>
+    
+    <div class="counters-wrapper">
+      <div class="counter-title" id="status-text">عدّاد حبنا مستمر ومكمل العمر كله ✨</div>
+      <div class="grid">
+        <div class="box"><span id="yrs">0</span><small>سنين</small></div>
+        <div class="box"><span id="mos">0</span><small>شهور</small></div>
+        <div class="box"><span id="wks">0</span><small>أسابيع</small></div>
+        <div class="box"><span id="dys">0</span><small>أيام</small></div>
+      </div>
+      <div class="counter-title" style="font-size:14px;color:#05d9e8">وكل ساعة ودقيقة وثانية بتعدي وإنتي أغلى ما ليا:</div>
+      <div class="live-grid">
+        <div class="box"><span id="hrs">00</span><small>ساعات</small></div>
+        <div class="box"><span id="mins">00</span><small>دقائق</small></div>
+        <div class="box"><span id="secs">00</span><small>ثواني</small></div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <p>حبيبتي ونور عيني، وإحنا على أعتاب سنة جديدة وفاضل أيام معدودة وتخلص السنة دي، حبيت أعملك الحاجة البسيطة دي عشان أقولك كلام كتير جوايا يمكن الكلام العادي ميوفيهوش حقه. إحنا بنقفل ٣ سنين مع بعض، ٣ سنين عدوا كأنهم حلم جميل مش عايز أصحى منه أبداً، ٣ سنين كنتي فيهم السند والضهر والحبيبة والصاحبة وكل حاجة حلوة في حياتي.</p>
+      <p>لو رجع بيا الزمن ألف مرة، عمري ما هختار غيرك، وعمري ما هتمنى غير إنك تكوني من نصيبي. وجودك جنبي هو اللي بيديني القوة إني أكمل وأعافر في الدنيا دي، ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط بشوفه في يومي. فاكرة أول يوم اتكلمنا فيه؟ وقتها مكنتش أتخيل إنك هتكوني إنتي حياتي كلها بالشكل ده، وإن تفاصيل يومي كلها هتتربط بيكي وبصوتك وبوجودك.</p>
+      <p>في كل سنة بتعدي علينا، حبي ليكي بيكبر أضعاف، وبكتشف فيكي حاجات جديدة بتخليني أتمسك بيكي أكتر. إنتي مش بس حبيبتي، إنتي رزقي الحلو اللي ربنا بعتهولي عشان يعوضني بيه عن كل حاجة وحشة. بحب طيبتك، بحب حنيتك، بحب خوفك عليا، وحتى بحب غيرتك وعصبيتك اللي بتخليني أحس قد إيه أنا غالي عندك ومهم في حياتك.</p>
+      <p>إحنا داخلين على سنة جديدة، وأنا مش عايز من الدنيا دي أي حاجة غير إنك تفضلي جنبي وبخير ومبسوطة. أوعدك إني هفضل طول عمري أحاول أسعدك وأكون الراجل اللي تتشرفي بيه وتعتمدي عليه في كل وقت. مهما الدنيا شغلتنا أو واجهتنا أي ظروف، هتفضلي إنتي الأولوية الأولى في قلبي وحياتي، وهنفضل إيدينا في إيد بعض لحد ما نحقق كل أحلامنا اللي رسمناها سوا.</p>
+      <p>كل سنة وإنتي طيبة يا أجمل بنوتة شافتها عيني، كل سنة وإنتي منورة دنيتي، ويا رب السنة الجديدة تكون سنة خير وسعادة وفرحة لقلبك الطيب، وتكون بداية لكل حاجة حلوة بنتمناها سوا. بحبك حب ملوش حدود ولا نهاية، وربنا يخليكي ليا وميحرمنيش من وجودك في حياتي أبداً يا أغلى من روحي.</p>
+      <div class="signature">حبيبك elmohands ❤️</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('snow'),ctx=c.getContext('2d');
+let w=c.width=window.innerWidth,h=c.height=window.innerHeight;
+window.onresize=()=>{w=c.width=window.innerWidth;h=c.height=window.innerHeight};
+const flakes=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3.5+1,d:Math.random()*1.5+.5}));
+function drawSnow(){
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,0.8)';ctx.beginPath();
+  flakes.forEach(f=>{ctx.moveTo(f.x,f.y);ctx.arc(f.x,f.y,f.r,0,Math.PI*2);f.y+=f.d;f.x+=Math.sin(f.y*.01)*.5;if(f.y>h){f.y=0;f.x=Math.random()*w}});
+  ctx.fill();requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+// تاريخ بداية العلاقة الفعلي: 31 ديسمبر 2023 الساعة 00:00:00 (ليكتمل 3 سنوات في 31/12/2026)
+const startDate=new Date(2023,11,31,0,0,0);
+
+function updateCounter(){
+  const now=new Date();
+  let yrs=now.getFullYear()-startDate.getFullYear();
+  let mos=now.getMonth()-startDate.getMonth();
+  let dys=now.getDate()-startDate.getDate();
+  let hrs=now.getHours()-startDate.getHours();
+  let mins=now.getMinutes()-startDate.getMinutes();
+  let secs=now.getSeconds()-startDate.getSeconds();
+
+  if(secs<0){secs+=60;mins--}
+  if(mins<0){mins+=60;hrs--}
+  if(hrs<0){hrs+=24;dys--}
+  if(dys<0){
+    const prevMonth=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+    dys+=prevMonth;
+    mos--;
+  }
+  if(mos<0){mos+=12;yrs--}
+
+  const wks=Math.floor(dys/7);
+  const remDys=dys%7;
+
+  document.getElementById('yrs').innerText=yrs;
+  document.getElementById('mos').innerText=mos;
+  document.getElementById('wks').innerText=wks;
+  document.getElementById('dys').innerText=remDys;
+  document.getElementById('hrs').innerText=String(hrs).padStart(2,'0');
+  document.getElementById('mins').innerText=String(mins).padStart(2,'0');
+  document.getElementById('secs').innerText=String(secs).padStart(2,'0');
+
+  if(yrs>=3){
+    document.getElementById('yrs').style.color='#ffd700';
+    document.getElementById('status-text').innerText='🎉 أتممنا ٣ سنوات من الحب ومكملين للأبد 🎉';
+  }
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+function checkPass(){
+  const p=document.getElementById('pass').value.trim().toLowerCase();
+  if(p==='love'){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('main-screen').style.display='block';
+  }else{
+    document.getElementById('err').style.display='block';
+  }
+}
+</script>
+</body>
+</html>
