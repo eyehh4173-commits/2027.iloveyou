@@ -3,64 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إلى حبيبتي | 2027</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>إلى بنوتي | 2027</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:radial-gradient(circle at top,#1b2735 0%,#090a0f 100%);color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:radial-gradient(circle at 50% 0%,#24122e 0%,#0b0710 60%,#050308 100%);color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
 canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.bg-shapes{position:fixed;width:100%;height:100%;overflow:hidden;z-index:0;opacity:.3}
-.shape{position:absolute;border-radius:50%;filter:blur(60px);animation:float 10s infinite alternate}
-.s1{width:300px;height:300px;background:#ff2a6d;top:-50px;right:-50px}
-.s2{width:350px;height:350px;background:#05d9e8;bottom:-50px;left:-50px;animation-delay:3s}
-@keyframes float{0%{transform:translateY(0) scale(1)}100%{transform:translateY(40px) scale(1.1)}}
+.bg-shapes{position:fixed;width:100%;height:100%;overflow:hidden;z-index:0;opacity:.35}
+.shape{position:absolute;border-radius:50%;filter:blur(75px);animation:float 12s infinite alternate}
+.s1{width:320px;height:320px;background:#d4af37;top:-80px;right:-60px}
+.s2{width:360px;height:360px;background:#ff2a6d;bottom:-80px;left:-60px;animation-delay:4s}
+@keyframes float{0%{transform:translateY(0) scale(1)}100%{transform:translateY(45px) scale(1.12)}}
 .container{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.15);border-radius:25px;padding:35px 25px;box-shadow:0 15px 35px rgba(0,0,0,.5);text-align:center;width:100%;max-width:750px;transition:.5s}
-#login-screen{max-width:420px}
-.hat{font-size:55px;display:inline-block;animation:bounce 2s infinite;margin-bottom:10px}
-@keyframes bounce{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-10px) rotate(10deg)}}
-h1{font-size:28px;margin-bottom:10px;background:linear-gradient(45deg,#ff758c,#ff7eb3,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-input{width:100%;padding:14px;margin:20px 0 15px;border-radius:15px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:18px;text-align:center;outline:none;transition:.3s}
-input:focus{border-color:#ff758c;box-shadow:0 0 15px rgba(255,117,140,.4)}
-button{background:linear-gradient(45deg,#ff2a6d,#ff758c);color:#fff;border:none;padding:12px 35px;border-radius:15px;font-size:18px;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 5px 15px rgba(255,42,109,.4)}
-button:hover{transform:scale(1.05)}
-.error{color:#ff4d4d;font-size:14px;margin-top:10px;display:none}
+
+/* تصميم شاشة الدخول الفاخرة */
+#login-screen{max-width:410px;width:100%;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(22px);border:1.5px solid rgba(212,175,55,.45);border-radius:32px;padding:42px 28px;box-shadow:0 25px 60px rgba(0,0,0,.75),inset 0 0 25px rgba(212,175,55,.12);text-align:center;position:relative;overflow:hidden}
+#login-screen::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,#ffd700,#ff7eb3,#ffd700,transparent)}
+.royal-emblem{width:82px;height:82px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.25),rgba(255,42,109,.15));border:1.5px solid rgba(255,215,0,.5);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 0 25px rgba(212,175,55,.3);animation:pulseGlow 3s infinite alternate}
+@keyframes pulseGlow{0%{transform:scale(1);box-shadow:0 0 18px rgba(212,175,55,.25)}100%{transform:scale(1.06);box-shadow:0 0 32px rgba(255,126,179,.45)}}
+.vip-tag{display:inline-block;font-size:11px;letter-spacing:2px;color:#ffd700;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);padding:4px 14px;border-radius:20px;margin-bottom:14px}
+#login-screen h1{font-size:27px;margin-bottom:10px;background:linear-gradient(135deg,#fff5d6 0%,#ffd700 45%,#ff7eb3 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+.sub-text{color:#d8c8e0;font-size:14px;line-height:1.7;margin-bottom:24px}
+.input-wrap{position:relative;margin-bottom:18px}
+input{width:100%;padding:15px 20px;border-radius:18px;border:1px solid rgba(212,175,55,.4);background:rgba(10,6,18,.65);color:#ffd700;font-size:18px;font-weight:700;text-align:center;outline:none;letter-spacing:3px;transition:.3s}
+input::placeholder{color:rgba(255,255,255,.45);letter-spacing:0;font-weight:400;font-size:15px}
+input:focus{border-color:#ffd700;box-shadow:0 0 20px rgba(212,175,55,.3)}
+.lux-btn{width:100%;background:linear-gradient(135deg,#d4af37 0%,#ff4d79 50%,#c9184a 100%);color:#fff;border:none;padding:15px 30px;border-radius:18px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 25px rgba(255,42,109,.4);position:relative;overflow:hidden;transition:.3s}
+.lux-btn:active{transform:scale(.98)}
+.error{color:#ff6b8b;font-size:14px;margin-top:12px;display:none}
+
+/* الشاشة الرئيسية */
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);border:1px solid rgba(212,175,55,.25);border-radius:28px;padding:35px 25px;box-shadow:0 20px 50px rgba(0,0,0,.6);text-align:center;width:100%;max-width:750px}
 #main-screen{display:none;animation:fadeIn 1.2s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.decorations{font-size:26px;letter-spacing:10px;margin-bottom:15px}
-.counters-wrapper{margin:25px 0}
-.counter-title{font-size:16px;color:#ffd700;margin-bottom:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
-.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:450px;margin:0 auto}
-.box{background:rgba(0,0,0,.35);border:1px solid rgba(255,215,0,.25);border-radius:15px;padding:12px 5px}
-.box span{display:block;font-size:26px;font-weight:900;color:#ff7eb3;transition:.3s}
-.box small{font-size:13px;color:#ccc}
-.message-box{background:rgba(0,0,0,.25);border-radius:20px;padding:25px;margin-top:25px;text-align:right;line-height:2;font-size:16px;color:#f1f1f1;border-right:4px solid #ff758c;max-height:420px;overflow-y:auto}
-.message-box::-webkit-scrollbar{width:6px}
-.message-box::-webkit-scrollbar-thumb{background:#ff758c;border-radius:10px}
+.decorations{font-size:24px;letter-spacing:8px;margin-bottom:15px}
+#main-screen h1{font-size:26px;margin-bottom:10px;background:linear-gradient(45deg,#ff758c,#ff7eb3,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.counters-wrapper{margin:22px 0}
+.counter-title{font-size:16px;color:#ffd700;margin-bottom:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.box{background:rgba(0,0,0,.38);border:1px solid rgba(255,215,0,.25);border-radius:16px;padding:14px 5px}
+.box span{display:block;font-size:25px;font-weight:900;color:#ff7eb3}
+.box small{font-size:12px;color:#ccc}
+.lock-box{background:rgba(0,0,0,.32);border:1px dashed rgba(255,215,0,.45);border-radius:22px;padding:25px 15px;margin-top:25px}
+.lock-note{margin-top:15px;font-size:15px;color:#ffd700;font-weight:700;line-height:1.8}
+.message-box{display:none;background:rgba(0,0,0,.28);border-radius:20px;padding:25px;margin-top:25px;text-align:right;line-height:2.1;font-size:16px;color:#f1f1f1;border-right:4px solid #ffd700;max-height:420px;overflow-y:auto}
 .message-box p{margin-bottom:15px}
-.signature{margin-top:25px;text-align:left;font-size:22px;font-weight:900;color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.4)}
+.signature{display:none;margin-top:20px;text-align:left;font-size:22px;font-weight:900;color:#ffd700}
 @media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}.box span{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="bg-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
 <canvas id="snow"></canvas>
-
 <div class="container">
-  <div id="login-screen" class="glass">
-    <div class="hat">🎅</div>
-    <h1>كل سنة وإنتي معايا</h1>
-    <p style="color:#ddd;font-size:15px">اكتبي كلمة السر عشان تشوفي هديتك قبل السنة الجديدة</p>
-    <input type="password" id="pass" placeholder="اكتبي الباسورد هنا..." onkeypress="if(event.key==='Enter')checkPass()">
-    <button onclick="checkPass()">افتحي قلبي ❤️</button>
-    <div id="err" class="error">الباسورد غلط يا روحي.. جربي تاني 😉</div>
+  <div id="login-screen">
+    <div class="royal-emblem">👑</div>
+    <div class="vip-tag">✨ 2027 • عالمنا الخاص ✨</div>
+    <h1>إلى أغلى ما أملك</h1>
+    <p class="sub-text">مكان سري معمول من قلبي ليكي لوحدك..<br>اكتبي تاريخنا المميز عشان تفتحي هديتك</p>
+    <div class="input-wrap">
+      <input type="text" id="pass" placeholder="اكتبي كلمة السر هنا...">
+    </div>
+    <button class="lux-btn" onclick="checkPass()">افتحي قلبي ✨❤️</button>
+    <div id="err" class="error">الباسورد غلط يا بنوتي.. جربي تاني 😉</div>
   </div>
 
   <div id="main-screen" class="glass">
-    <div class="decorations">🎄 ✨ 🎅 🥂 ✨ 🎄</div>
+    <div class="decorations">👑 ✨ 🥂 ✨ 👑</div>
     <h1>حكايتنا مكملة للسنة الجديدة 2027</h1>
-    
     <div class="counters-wrapper">
       <div class="counter-title" id="status-text">عدّاد حبنا مستمر ومكمل العمر كله ✨</div>
       <div class="grid">
@@ -69,88 +78,130 @@ button:hover{transform:scale(1.05)}
         <div class="box"><span id="wks">0</span><small>أسابيع</small></div>
         <div class="box"><span id="dys">0</span><small>أيام</small></div>
       </div>
-      <div class="counter-title" style="font-size:14px;color:#05d9e8">وكل ساعة ودقيقة وثانية بتعدي وإنتي أغلى ما ليا:</div>
-      <div class="live-grid">
-        <div class="box"><span id="hrs">00</span><small>ساعات</small></div>
-        <div class="box"><span id="mins">00</span><small>دقائق</small></div>
-        <div class="box"><span id="secs">00</span><small>ثواني</small></div>
-      </div>
     </div>
-
-    <div class="message-box">
-      <p>حبيبتي ونور عيني، وإحنا على أعتاب سنة جديدة وفاضل أيام معدودة وتخلص السنة دي، حبيت أعملك الحاجة البسيطة دي عشان أقولك كلام كتير جوايا يمكن الكلام العادي ميوفيهوش حقه. إحنا بنقفل ٣ سنين مع بعض، ٣ سنين عدوا كأنهم حلم جميل مش عايز أصحى منه أبداً، ٣ سنين كنتي فيهم السند والضهر والحبيبة والصاحبة وكل حاجة حلوة في حياتي.</p>
-      <p>لو رجع بيا الزمن ألف مرة، عمري ما هختار غيرك، وعمري ما هتمنى غير إنك تكوني من نصيبي. وجودك جنبي هو اللي بيديني القوة إني أكمل وأعافر في الدنيا دي، ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط بشوفه في يومي. فاكرة أول يوم اتكلمنا فيه؟ وقتها مكنتش أتخيل إنك هتكوني إنتي حياتي كلها بالشكل ده، وإن تفاصيل يومي كلها هتتربط بيكي وبصوتك وبوجودك.</p>
-      <p>في كل سنة بتعدي علينا، حبي ليكي بيكبر أضعاف، وبكتشف فيكي حاجات جديدة بتخليني أتمسك بيكي أكتر. إنتي مش بس حبيبتي، إنتي رزقي الحلو اللي ربنا بعتهولي عشان يعوضني بيه عن كل حاجة وحشة. بحب طيبتك، بحب حنيتك، بحب خوفك عليا، وحتى بحب غيرتك وعصبيتك اللي بتخليني أحس قد إيه أنا غالي عندك ومهم في حياتك.</p>
-      <p>إحنا داخلين على سنة جديدة، وأنا مش عايز من الدنيا دي أي حاجة غير إنك تفضلي جنبي وبخير ومبسوطة. أوعدك إني هفضل طول عمري أحاول أسعدك وأكون الراجل اللي تتشرفي بيه وتعتمدي عليه في كل وقت. مهما الدنيا شغلتنا أو واجهتنا أي ظروف، هتفضلي إنتي الأولوية الأولى في قلبي وحياتي، وهنفضل إيدينا في إيد بعض لحد ما نحقق كل أحلامنا اللي رسمناها سوا.</p>
-      <p>كل سنة وإنتي طيبة يا أجمل بنوتة شافتها عيني، كل سنة وإنتي منورة دنيتي، ويا رب السنة الجديدة تكون سنة خير وسعادة وفرحة لقلبك الطيب، وتكون بداية لكل حاجة حلوة بنتمناها سوا. بحبك حب ملوش حدود ولا نهاية، وربنا يخليكي ليا وميحرمنيش من وجودك في حياتي أبداً يا أغلى من روحي.</p>
-      <div class="signature">حبيبك elmohands ❤️</div>
+    <div id="msg-countdown-box" class="lock-box">
+      <div class="counter-title" style="color:#05d9e8">⏳ باقي على فتح رسالتك الخاصة يا بنوتي:</div>
+      <div class="grid">
+        <div class="box"><span id="cd-dys">00</span><small>أيام</small></div>
+        <div class="box"><span id="cd-hrs">00</span><small>ساعات</small></div>
+        <div class="box"><span id="cd-mins">00</span><small>دقائق</small></div>
+        <div class="box"><span id="cd-secs">00</span><small>ثواني</small></div>
+      </div>
+      <p class="lock-note">هيتم إظهار الرسالة الخاصة بكي المكتوبة من قلبي لكي ستظهر بعد هذه المدة ❤️✨</p>
+    </div>
+    <div id="secret-message" class="message-box">
+      <div id="typed-content"></div>
+      <div id="sig" class="signature">حبيبك elmohands ❤️</div>
     </div>
   </div>
 </div>
-
 <script>
-const c=document.getElementById('snow'),ctx=c.getContext('2d');
-let w=c.width=window.innerWidth,h=c.height=window.innerHeight;
-window.onresize=()=>{w=c.width=window.innerWidth;h=c.height=window.innerHeight};
-const flakes=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3.5+1,d:Math.random()*1.5+.5}));
-function drawSnow(){
-  ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,0.8)';ctx.beginPath();
-  flakes.forEach(f=>{ctx.moveTo(f.x,f.y);ctx.arc(f.x,f.y,f.r,0,Math.PI*2);f.y+=f.d;f.x+=Math.sin(f.y*.01)*.5;if(f.y>h){f.y=0;f.x=Math.random()*w}});
-  ctx.fill();requestAnimationFrame(drawSnow);
+const startDate = new Date(2023, 11, 31, 0, 0, 0);
+const unlockDate = new Date(2026, 11, 31, 23, 50, 0);
+const paragraphs = [
+  "يا بنوتي ويا روحي ويا ماميتوووو ومامي الثغنننه بتاعتي 🥹❤️ وإحنا بنودع سنة وبنستقبل سنة جديدة مع بعض، حبيت أكتبلك كلام طالع من قلبي ليكي لوحدك، كلام يمكن مهما وصفت مش هيوفي غلاوتك عندي.",
+  "إنتي مش بس حبيبتي، إنتي بنتي الصغيرة اللي بخاف عليها من الهوا، وفي نفس الوقت مامي الثغنننه اللي بحس معاها بالأمان والحنية والدفا كله 🫂✨ وجودك في حياتي هو أحلى نعمة ربنا رزقني بيها، وضحكتك بتنسيني أي تعب أو ضغط في الدنيا.",
+  "فاكرة كل لحظة حلوة عشناها سوا؟ كل يوم بيعدي وإنتي معايا بحس إني ملكت الدنيا وما فيها، وبحمد ربنا إنك من نصيبي وإنك مكملة معايا للسنة الجديدة 2027 وكل السنين الجاية يا روحي ❤️💍",
+  "اوعدك يا بنوتي إني هفضل طول عمري سندك وضهرك وأمانك، وهفضل أحبك وأدلعك وأشيلك جوا عيوني مهما كبرنا. كل سنة وإنتي طيبة يا ماميتوووو، وكل سنة وإنتي منورة حياتي وقلبي يا أحلى حاجة حصلتلي في الدنيا 🥂🎄❤️"
+];
+
+let typingStarted = false;
+function typeMessage() {
+  if (typingStarted) return;
+  typingStarted = true;
+  const container = document.getElementById('typed-content');
+  let pIdx = 0, cIdx = 0;
+  let currentP = document.createElement('p');
+  container.appendChild(currentP);
+
+  function typeChar() {
+    if (pIdx < paragraphs.length) {
+      if (cIdx < paragraphs[pIdx].length) {
+        currentP.textContent += paragraphs[pIdx].charAt(cIdx);
+        cIdx++;
+        const box = document.getElementById('secret-message');
+        box.scrollTop = box.scrollHeight;
+        setTimeout(typeChar, 35);
+      } else {
+        pIdx++;
+        cIdx = 0;
+        if (pIdx < paragraphs.length) {
+          currentP = document.createElement('p');
+          container.appendChild(currentP);
+          setTimeout(typeChar, 300);
+        } else {
+          document.getElementById('sig').style.display = 'block';
+        }
+      }
+    }
+  }
+  typeChar();
+}
+
+function updateCounters() {
+  const now = new Date();
+  let yrs = now.getFullYear() - startDate.getFullYear();
+  let mos = now.getMonth() - startDate.getMonth();
+  let dys = now.getDate() - startDate.getDate();
+  if (dys < 0) { dys += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); mos--; }
+  if (mos < 0) { mos += 12; yrs--; }
+
+  document.getElementById('yrs').innerText = yrs;
+  document.getElementById('mos').innerText = mos;
+  document.getElementById('wks').innerText = Math.floor(dys / 7);
+  document.getElementById('dys').innerText = dys % 7;
+
+  if (yrs >= 3) {
+    document.getElementById('yrs').style.color = '#ffd700';
+    document.getElementById('status-text').innerText = '🎉 أتممنا ٣ سنوات من الحب ومكملين للأبد 🎉';
+  }
+
+  const diff = unlockDate - now;
+  const cdBox = document.getElementById('msg-countdown-box');
+  const msgBox = document.getElementById('secret-message');
+  if (diff <= 0) {
+    cdBox.style.display = 'none';
+    msgBox.style.display = 'block';
+    typeMessage();
+  } else {
+    const totalSecs = Math.floor(diff / 1000);
+    const rDays = Math.floor(totalSecs / 86400);
+    const rHrs = Math.floor((totalSecs % 86400) / 3600);
+    const rMins = Math.floor((totalSecs % 3600) / 60);
+    const rSecs = totalSecs % 60;
+    document.getElementById('cd-dys').innerText = String(rDays).padStart(2, '0');
+    document.getElementById('cd-hrs').innerText = String(rHrs).padStart(2, '0');
+    document.getElementById('cd-mins').innerText = String(rMins).padStart(2, '0');
+    document.getElementById('cd-secs').innerText = String(rSecs).padStart(2, '0');
+  }
+}
+
+function checkPass() {
+  const raw = document.getElementById('pass').value.trim();
+  const p = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if (p === '4/7') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('main-screen').style.display = 'block';
+    updateCounters();
+  } else {
+    document.getElementById('err').style.display = 'block';
+  }
+}
+
+updateCounters();
+setInterval(updateCounters, 1000);
+
+const c = document.getElementById('snow'), ctx = c.getContext('2d');
+let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+window.onresize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+const flakes = Array.from({length: 90}, () => ({x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.5+1, d: Math.random()*1.2+.4}));
+function drawSnow() {
+  ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(255,235,180,0.75)'; ctx.beginPath();
+  flakes.forEach(f => { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); f.y += f.d; if (f.y > h) { f.y = 0; f.x = Math.random()*w; } });
+  ctx.fill(); requestAnimationFrame(drawSnow);
 }
 drawSnow();
-
-// تاريخ بداية العلاقة الفعلي: 31 ديسمبر 2023 الساعة 00:00:00 (ليكتمل 3 سنوات في 31/12/2026)
-const startDate=new Date(2023,11,31,0,0,0);
-
-function updateCounter(){
-  const now=new Date();
-  let yrs=now.getFullYear()-startDate.getFullYear();
-  let mos=now.getMonth()-startDate.getMonth();
-  let dys=now.getDate()-startDate.getDate();
-  let hrs=now.getHours()-startDate.getHours();
-  let mins=now.getMinutes()-startDate.getMinutes();
-  let secs=now.getSeconds()-startDate.getSeconds();
-
-  if(secs<0){secs+=60;mins--}
-  if(mins<0){mins+=60;hrs--}
-  if(hrs<0){hrs+=24;dys--}
-  if(dys<0){
-    const prevMonth=new Date(now.getFullYear(),now.getMonth(),0).getDate();
-    dys+=prevMonth;
-    mos--;
-  }
-  if(mos<0){mos+=12;yrs--}
-
-  const wks=Math.floor(dys/7);
-  const remDys=dys%7;
-
-  document.getElementById('yrs').innerText=yrs;
-  document.getElementById('mos').innerText=mos;
-  document.getElementById('wks').innerText=wks;
-  document.getElementById('dys').innerText=remDys;
-  document.getElementById('hrs').innerText=String(hrs).padStart(2,'0');
-  document.getElementById('mins').innerText=String(mins).padStart(2,'0');
-  document.getElementById('secs').innerText=String(secs).padStart(2,'0');
-
-  if(yrs>=3){
-    document.getElementById('yrs').style.color='#ffd700';
-    document.getElementById('status-text').innerText='🎉 أتممنا ٣ سنوات من الحب ومكملين للأبد 🎉';
-  }
-}
-
-updateCounter();
-setInterval(updateCounter,1000);
-
-function checkPass(){
-  const p=document.getElementById('pass').value.trim().toLowerCase();
-  if(p==='love'){
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('main-screen').style.display='block';
-  }else{
-    document.getElementById('err').style.display='block';
-  }
-}
 </script>
 </body>
 </html>
+
