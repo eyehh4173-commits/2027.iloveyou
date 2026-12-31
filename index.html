@@ -4,37 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>مملكة حبنا الملكية • 2027</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>مملكة حبنا الشتوية • ليلة رأس السنة 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
 
+:root{
+  --gold:#ffd166;
+  --gold-soft:#ffe8a3;
+  --rose:#ff4d94;
+  --rose-soft:#ff85b3;
+  --ice:#bfe9ff;
+  --ice-glow:rgba(155,224,255,0.45);
+  --glass-bg:rgba(20,14,42,0.48);
+  --glass-border:rgba(255,232,163,0.28);
+}
+
 body{
-  background:radial-gradient(circle at 20% 20%, #2a0826 0%, #12041c 45%, #06020d 100%);
+  background:radial-gradient(ellipse at 18% 12%, #291247 0%, #110b2b 42%, #070518 75%, #03020d 100%);
   color:#fff;
   min-height:100vh;
-  width:100vw;
+  width:100%;
   overflow-x:hidden;
   position:relative;
 }
 
+/* شفق قطبي شتوي فاخر */
 .aurora{
   position:fixed;
   inset:0;
   z-index:0;
   background:
-    radial-gradient(circle at 80% 15%, rgba(255, 77, 148, 0.22), transparent 45%),
-    radial-gradient(circle at 15% 80%, rgba(255, 195, 113, 0.18), transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(157, 78, 221, 0.2), transparent 60%);
-  animation:auroraMove 14s ease-in-out infinite alternate;
+    radial-gradient(circle at 82% 14%, rgba(255,77,148,0.24), transparent 44%),
+    radial-gradient(circle at 15% 22%, rgba(125,211,252,0.16), transparent 45%),
+    radial-gradient(circle at 20% 82%, rgba(255,209,102,0.16), transparent 48%),
+    radial-gradient(circle at 70% 78%, rgba(157,78,221,0.22), transparent 55%);
+  animation:auroraMove 16s ease-in-out infinite alternate;
   pointer-events:none;
 }
 @keyframes auroraMove{
   0%{transform:scale(1) translate(0,0)}
-  100%{transform:scale(1.15) translate(-25px, 20px)}
+  100%{transform:scale(1.14) translate(-22px, 18px)}
 }
 
-canvas#stars{
+/* لمعة ثلجية خفيفة في أعلى الصفحة */
+.frost-vignette{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(191,233,255,0.08) 0%, transparent 18%, transparent 82%, rgba(191,233,255,0.07) 100%);
+}
+
+canvas#snow-canvas{
   position:fixed;
   inset:0;
   width:100%;
@@ -43,34 +67,86 @@ canvas#stars{
   z-index:1;
 }
 
-.royal-teddy{
+/* رجل الثلج الملكي بالبلطو الشتوي */
+.snowman-wrap{
   position:fixed;
-  bottom:14px;
-  left:14px;
-  width:175px;
-  height:175px;
+  bottom:10px;
+  left:10px;
   z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+}
+
+.snowman-hint{
+  position:relative;
+  margin-bottom:-4px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:linear-gradient(135deg, rgba(28,16,58,0.88), rgba(16,12,38,0.88));
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,209,102,0.58);
+  color:#fff6dc;
+  font-size:11.5px;
+  font-weight:800;
+  white-space:nowrap;
+  box-shadow:0 8px 22px rgba(0,0,0,0.48), 0 0 18px rgba(255,77,148,0.22);
+  animation:hintBob 3.2s ease-in-out infinite;
+}
+.snowman-hint::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  transform:translateX(-50%) rotate(45deg);
+  width:9px;
+  height:9px;
+  background:rgba(20,13,44,0.9);
+  border-right:1px solid rgba(255,209,102,0.52);
+  border-bottom:1px solid rgba(255,209,102,0.52);
+}
+@keyframes hintBob{
+  0%,100%{transform:translateY(0);opacity:0.92}
+  50%{transform:translateY(-5px);opacity:1}
+}
+
+.royal-snowman{
+  width:170px;
+  height:200px;
   cursor:pointer;
-  animation:teddySway 4s ease-in-out infinite;
-  filter:drop-shadow(0 15px 30px rgba(255, 77, 148, 0.45));
-  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:auto;
+  animation:snowmanSway 4.2s ease-in-out infinite;
+  filter:drop-shadow(0 14px 28px rgba(155,224,255,0.32)) drop-shadow(0 8px 18px rgba(255,77,148,0.25));
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);
 }
-.royal-teddy:hover{transform:scale(1.08)}
-.royal-teddy:active{transform:scale(.95)}
-
-@keyframes teddySway{
-  0%,100%{transform:translateY(0) rotate(-3deg)}
-  50%{transform:translateY(-12px) rotate(3deg)}
+.royal-snowman:hover{transform:scale(1.07)}
+.royal-snowman:active{transform:scale(.94)}
+.royal-snowman.jump{
+  animation:snowmanJump .55s cubic-bezier(.22,1.5,.36,1);
 }
-.t-heart{transform-origin:100px 135px;animation:beatHeart 1.1s infinite ease-in-out}
-@keyframes beatHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-.t-crown{transform-origin:100px 30px;animation:crownFloat 3s infinite ease-in-out}
-@keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.t-ear-l{transform-origin:58px 58px;animation:earL 4.5s infinite ease-in-out}
-.t-ear-r{transform-origin:142px 58px;animation:earR 4.5s infinite ease-in-out}
-@keyframes earL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
-@keyframes earR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(7deg)}}
+@keyframes snowmanSway{
+  0%,100%{transform:translateY(0) rotate(-2.2deg)}
+  50%{transform:translateY(-9px) rotate(2.2deg)}
+}
+@keyframes snowmanJump{
+  0%{transform:translateY(0) scale(1)}
+  35%{transform:translateY(-22px) scale(1.09) rotate(-4deg)}
+  70%{transform:translateY(-4px) scale(0.97) rotate(2deg)}
+  100%{transform:translateY(0) scale(1)}
+}
 
+.sm-heart{transform-origin:110px 146px;animation:beatHeart 1.15s infinite ease-in-out}
+@keyframes beatHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+.sm-hat{transform-origin:110px 58px;animation:hatTilt 4.2s infinite ease-in-out}
+@keyframes hatTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-2deg) translateY(-1.5px)}}
+.sm-scarf-tail{transform-origin:122px 107px;animation:scarfWave 2.4s infinite ease-in-out}
+@keyframes scarfWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(8deg)}}
+.sm-pin{transform-origin:124px 51px;animation:twinkle 2.2s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:0.75;transform:scale(0.92)}50%{opacity:1;transform:scale(1.22)}}
+
+/* الحاوية الرئيسية */
 .wrap{
   position:relative;
   z-index:2;
@@ -80,319 +156,800 @@ canvas#stars{
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  padding:30px 18px 140px;
+  padding:28px 16px 170px;
 }
 
+/* ============ الشاشة الأولى: شاشة الدخول ============ */
 #login-screen{
   width:100%;
-  max-width:540px;
+  max-width:510px;
   text-align:center;
-  animation:smoothEnter 1s cubic-bezier(.22,1,.36,1);
+  animation:smoothEnter .95s cubic-bezier(.22,1,.36,1);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+  will-change:opacity, transform;
 }
-@keyframes smoothEnter{
-  from{opacity:0;transform:translateY(28px) scale(.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+#login-screen.leaving{
+  opacity:0;
+  transform:translateY(-20px) scale(.96);
+  pointer-events:none;
 }
+
+.login-card{
+  position:relative;
+  overflow:hidden;
+  padding:38px 28px 34px;
+  border-radius:32px;
+  background:linear-gradient(160deg, rgba(31,18,62,0.68), rgba(12,8,30,0.72));
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border:1.5px solid rgba(255,232,163,0.34);
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.55),
+    0 0 45px rgba(155,224,255,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.22);
+}
+
+.login-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(191,233,255,0.14), transparent 45%),
+    radial-gradient(circle at 80% 100%, rgba(255,77,148,0.14), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(255,209,102,0.06), transparent 60%);
+  animation:cardGlow 7s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes cardGlow{
+  0%{opacity:0.75}
+  100%{opacity:1}
+}
+@keyframes cardSheen{to{transform:rotate(360deg)}}
+
+.login-inner{position:relative;z-index:1}
+
+.emblem-badge{
+  width:74px;
+  height:74px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  background:radial-gradient(circle at 35% 30%, rgba(255,209,102,0.28), rgba(255,77,148,0.18) 60%, rgba(125,211,252,0.12));
+  border:1.5px solid rgba(255,209,102,0.58);
+  box-shadow:0 0 30px rgba(255,209,102,0.28), 0 0 22px rgba(155,224,255,0.25);
+  animation:emblemFloat 3.6s ease-in-out infinite;
+}
+@keyframes emblemFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
 .pill{
-  display:inline-block;
-  padding:8px 24px;
-  border-radius:50px;
-  background:linear-gradient(90deg, rgba(255,195,113,0.15), rgba(255,77,148,0.15));
-  border:1px solid rgba(255,195,113,0.55);
-  color:#ffd166;
-  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 20px;
+  border-radius:999px;
+  background:linear-gradient(90deg, rgba(125,211,252,0.16), rgba(255,209,102,0.16), rgba(255,77,148,0.16));
+  border:1px solid rgba(255,209,102,0.52);
+  color:var(--gold-soft);
+  font-size:12.5px;
   font-weight:800;
-  letter-spacing:1px;
-  margin-bottom:18px;
-  box-shadow:0 0 25px rgba(255,195,113,0.2);
+  margin-bottom:16px;
+  box-shadow:0 0 22px rgba(255,209,102,0.16);
 }
 
 #login-screen h1{
-  font-size:38px;
+  font-size:34px;
   font-weight:900;
-  background:linear-gradient(90deg,#fff,#ffd166,#ff758f,#ffd166,#fff);
-  background-size:200% auto;
+  line-height:1.35;
+  background:linear-gradient(90deg,#ffffff,#bfe9ff,#ffd166,#ff758f,#ffd166,#ffffff);
+  background-size:240% auto;
   -webkit-background-clip:text;
+  background-clip:text;
   -webkit-text-fill-color:transparent;
-  animation:goldShine 4.5s linear infinite;
-  margin-bottom:12px;
+  animation:goldShine 5.5s linear infinite;
+  margin-bottom:10px;
 }
-@keyframes goldShine{to{background-position:200% center}}
+
+@keyframes goldShine{to{background-position:240% center}}
+@keyframes smoothEnter{
+  from{opacity:0;transform:translateY(26px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
 
 .desc{
-  color:#f1e4f3;
-  font-size:17px;
+  color:#e9e4f8;
+  font-size:16px;
   line-height:1.9;
-  margin-bottom:28px;
-  text-shadow:0 2px 12px rgba(0,0,0,0.7);
+  margin-bottom:24px;
+  text-shadow:0 2px 10px rgba(0,0,0,0.6);
 }
 
-input{
+.pass-wrap{
+  position:relative;
+  max-width:360px;
+  margin:0 auto 16px;
+}
+
+input#pass{
   width:100%;
-  max-width:390px;
-  padding:16px 26px;
-  border-radius:50px;
-  border:1.5px solid rgba(255,209,102,0.55);
-  background:rgba(255,255,255,0.06);
-  backdrop-filter:blur(16px);
-  color:#ffd166;
-  font-size:22px;
+  padding:15px 24px;
+  border-radius:999px;
+  border:1.5px solid rgba(191,233,255,0.45);
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(14px);
+  color:var(--gold);
+  font-size:21px;
   font-weight:900;
   text-align:center;
   outline:none;
   letter-spacing:6px;
-  margin:0 auto 20px;
-  display:block;
-  transition:all .35s cubic-bezier(.22,1,.36,1);
-  box-shadow:0 12px 35px rgba(0,0,0,0.35);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+  box-shadow:inset 0 2px 12px rgba(0,0,0,0.35), 0 10px 26px rgba(0,0,0,0.28);
 }
-input::placeholder{color:#cbb2d6;letter-spacing:0;font-size:15px;font-weight:600}
-input:focus{
-  border-color:#ff4d94;
-  background:rgba(255,255,255,0.1);
-  box-shadow:0 0 35px rgba(255,77,148,0.5);
-  transform:scale(1.03);
+input#pass::placeholder{
+  color:#cbbfe0;
+  letter-spacing:0;
+  font-size:14.5px;
+  font-weight:600;
+}
+input#pass:focus{
+  border-color:var(--gold);
+  background:rgba(255,255,255,0.12);
+  box-shadow:0 0 28px rgba(155,224,255,0.32), 0 0 22px rgba(255,77,148,0.32);
+  transform:scale(1.025);
 }
 
 .enter-btn{
+  position:relative;
+  overflow:hidden;
   width:100%;
-  max-width:390px;
-  padding:16px 30px;
-  border:none;
-  border-radius:50px;
+  max-width:360px;
+  padding:15px 28px;
+  border:1px solid rgba(255,232,163,0.45);
+  border-radius:999px;
   background:linear-gradient(90deg,#ff4d94,#c9184a,#ff9e00);
   background-size:200% auto;
   color:#fff;
-  font-size:19px;
+  font-size:18px;
   font-weight:900;
   cursor:pointer;
-  box-shadow:0 14px 35px rgba(255,77,148,0.5);
-  transition:all .35s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 14px 34px rgba(255,77,148,0.46), 0 0 20px rgba(255,209,102,0.18);
+  transition:all .32s cubic-bezier(.22,1,.36,1);
 }
-.enter-btn:hover{background-position:right center;transform:translateY(-3px);box-shadow:0 18px 40px rgba(255,209,102,0.45)}
+.enter-btn::after{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  transform:skewX(-20deg);
+  animation:btnSweep 3.5s ease-in-out infinite;
+}
+@keyframes btnSweep{
+  0%,65%{left:-100%}
+  100%{left:150%}
+}
+.enter-btn:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,209,102,0.38)}
 .enter-btn:active{transform:scale(.96)}
 
-.error{color:#ff758f;font-size:15px;font-weight:700;margin-top:16px;display:none}
+.error{
+  color:#ff8fa3;
+  font-size:14.5px;
+  font-weight:700;
+  margin-top:14px;
+  display:none;
+}
+.shake{animation:shakeX .38s ease}
+@keyframes shakeX{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
 
+.login-date-note{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid rgba(191,233,255,0.16);
+  font-size:13px;
+  color:#cbe8fb;
+  font-weight:700;
+  opacity:0.9;
+}
+
+/* ============ الشاشة الثانية: القصر الملكي ============ */
 #main-screen{
   display:none;
   width:100%;
-  max-width:980px;
+  max-width:920px;
   text-align:center;
-  padding:10px 10px 50px;
-  animation:smoothEnter 1s cubic-bezier(.22,1,.36,1);
+  padding:8px 8px 40px;
+  animation:smoothEnter .95s cubic-bezier(.22,1,.36,1);
 }
 
-.header-banner{margin-bottom:28px;padding:8px}
+.header-banner{
+  margin-bottom:26px;
+  padding:12px 10px 6px;
+}
+.header-sub-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 18px;
+  border-radius:999px;
+  background:rgba(191,233,255,0.1);
+  border:1px solid rgba(191,233,255,0.34);
+  color:#d9f2ff;
+  font-size:12.5px;
+  font-weight:800;
+  margin-bottom:12px;
+  backdrop-filter:blur(10px);
+}
 .header-banner h1{
   font-size:36px;
-  background:linear-gradient(90deg,#ffd166,#fff,#ff758f,#ffd166);
-  background-size:200% auto;
+  line-height:1.35;
+  background:linear-gradient(90deg,#ffd166,#ffffff,#bfe9ff,#ff758f,#ffd166);
+  background-size:240% auto;
   -webkit-background-clip:text;
+  background-clip:text;
   -webkit-text-fill-color:transparent;
-  animation:goldShine 5s linear infinite;
+  animation:goldShine 6s linear infinite;
   font-weight:900;
-  filter:drop-shadow(0 4px 20px rgba(255,77,148,0.35));
+  filter:drop-shadow(0 4px 20px rgba(255,77,148,0.32));
+}
+.header-date{
+  margin-top:6px;
+  font-size:14.5px;
+  color:#e4daf7;
+  font-weight:600;
+  opacity:0.92;
 }
 
-.panel{width:100%;padding:14px 0;margin-bottom:26px}
+.panel{
+  position:relative;
+  width:100%;
+  max-width:820px;
+  margin:0 auto 24px;
+  padding:26px 20px;
+  border-radius:28px;
+  background:linear-gradient(155deg, rgba(28,17,56,0.62), rgba(11,9,29,0.64));
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,232,163,0.24);
+  box-shadow:0 20px 55px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+.panel.ice-panel{
+  border-color:rgba(191,233,255,0.34);
+  background:linear-gradient(155deg, rgba(16,28,60,0.62), rgba(24,10,44,0.64));
+  box-shadow:0 20px 55px rgba(0,0,0,0.42), 0 0 32px rgba(125,211,252,0.12), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
 .panel-title{
-  font-size:19px;
-  color:#ffd166;
+  font-size:18.5px;
+  color:var(--gold);
   font-weight:900;
   margin-bottom:20px;
-  text-shadow:0 0 18px rgba(255,209,102,0.45);
+  line-height:1.6;
+  text-shadow:0 0 18px rgba(255,209,102,0.38);
 }
 
-.row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:740px;margin:0 auto 16px}
-.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:550px;margin:0 auto}
+.row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:700px;margin:0 auto 14px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto}
 
 .card-num{
-  background:linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
-  backdrop-filter:blur(14px);
-  border:1px solid rgba(255,77,148,0.4);
-  border-radius:26px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025));
+  border:1px solid rgba(255,77,148,0.38);
+  border-radius:22px;
   padding:16px 8px;
-  box-shadow:0 12px 30px rgba(0,0,0,0.35);
-  transition:transform .3s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16);
+  transition:transform .28s ease, border-color .28s ease;
 }
-.card-num:hover{transform:translateY(-4px)}
-.card-num span{display:block;font-size:32px;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,77,148,0.9)}
-.card-num.sec-card{border-color:rgba(255,209,102,0.5)}
-.card-num.sec-card span{color:#ffd166;text-shadow:0 0 20px rgba(255,209,102,0.85)}
-.card-num small{font-size:13px;color:#e2d4e8;font-weight:700;margin-top:4px;display:block}
+.card-num:hover{
+  transform:translateY(-4px);
+  border-color:rgba(255,209,102,0.72);
+}
+.card-num span{
+  display:block;
+  font-size:33px;
+  font-weight:900;
+  line-height:1.15;
+  color:#fff;
+  text-shadow:0 0 18px rgba(255,77,148,0.75);
+  font-variant-numeric:tabular-nums;
+}
+.card-num.sec-card{border-color:rgba(255,209,102,0.45)}
+.card-num.sec-card span{color:var(--gold);text-shadow:0 0 18px rgba(255,209,102,0.7)}
+.card-num.ice-card{border-color:rgba(191,233,255,0.45)}
+.card-num.ice-card span{color:#e6f7ff;text-shadow:0 0 18px rgba(125,211,252,0.78)}
+.card-num small{
+  font-size:13px;
+  color:#e2d7f0;
+  font-weight:700;
+  margin-top:5px;
+  display:block;
+}
+
+/* شريط التقدم لإتمام ٣ سنين */
+.progress-wrap{
+  max-width:560px;
+  margin:18px auto 6px;
+}
+.progress-track{
+  width:100%;
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(191,233,255,0.22);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #7dd3fc, #ffd166, #ff4d94);
+  box-shadow:0 0 16px rgba(255,209,102,0.55);
+  transition:width .7s ease;
+}
+.progress-label{
+  margin-top:7px;
+  font-size:12.5px;
+  color:#cdeaff;
+  font-weight:700;
+}
+
+.royal-btn-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:26px;
+  padding:3px;
+  border-radius:999px;
+  background:linear-gradient(120deg, #ffe8a3, #ff4d94, #9d4edd, #bfe9ff, #ffd166);
+  background-size:300% 300%;
+  animation:haloShift 5s ease infinite;
+  box-shadow:
+    0 16px 40px rgba(255,77,148,0.42),
+    0 0 28px rgba(255,209,102,0.28),
+    0 0 46px rgba(125,211,252,0.18);
+  transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease;
+}
+.royal-btn-wrap:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:
+    0 22px 48px rgba(255,77,148,0.55),
+    0 0 38px rgba(255,209,102,0.42),
+    0 0 58px rgba(125,211,252,0.26);
+}
+.royal-btn-wrap:active{
+  transform:translateY(0) scale(.96);
+}
+@keyframes haloShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
 
 .magic-btn{
-  margin-top:26px;
-  padding:15px 36px;
-  border:1.5px solid #ffd166;
-  border-radius:50px;
-  background:linear-gradient(90deg,#ff4d94,#9d4edd,#ff4d94);
-  background-size:200% auto;
-  color:#fff;
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 38px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(160deg, #3c104f 0%, #7c1343 48%, #2a0d47 100%);
+  color:#fff8e6;
   font-size:18px;
   font-weight:900;
+  letter-spacing:0.2px;
   cursor:pointer;
-  box-shadow:0 12px 35px rgba(255,77,148,0.65);
-  transition:all .3s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.38), inset 0 -4px 12px rgba(0,0,0,0.42);
+  text-shadow:0 2px 10px rgba(0,0,0,0.45);
+  transition:background .3s ease;
+  will-change:transform;
 }
-.magic-btn:hover{background-position:right center;transform:scale(1.04)}
-.magic-btn:active{transform:scale(.94)}
+.magic-btn::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,244,200,0.36), rgba(255,255,255,0.5), transparent);
+  transform:skewX(-24deg);
+  animation:royalSweep 3.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes royalSweep{
+  0%,58%{left:-120%}
+  100%{left:155%}
+}
+.magic-btn .btn-gem{
+  font-size:20px;
+  display:inline-block;
+  animation:gemPulse 2s ease-in-out infinite;
+}
+@keyframes gemPulse{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.18) rotate(8deg)}
+}
+.magic-btn:hover{
+  background:linear-gradient(160deg, #4b1561 0%, #981853 48%, #341158 100%);
+}
 
+/* كارت رسالة الحب الفخم بسلاسة ناعمة */
+.love-toast-slot{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:translateY(14px) scale(0.95);
+  transition:max-height .55s cubic-bezier(.16,1,.3,1), opacity .45s ease, transform .55s cubic-bezier(.16,1,.3,1), margin-top .45s ease;
+  margin:0 auto;
+  max-width:520px;
+}
+.love-toast-slot.show{
+  max-height:220px;
+  opacity:1;
+  transform:translateY(0) scale(1);
+  margin-top:20px;
+}
 .love-toast{
-  display:none;
-  margin:18px auto 0;
-  max-width:460px;
-  padding:15px 26px;
-  border-radius:50px;
-  background:linear-gradient(135deg,rgba(255,77,148,0.92),rgba(157,78,221,0.92));
-  border:1.5px solid #ffd166;
-  color:#fff;
-  font-size:18px;
-  font-weight:900;
-  box-shadow:0 14px 40px rgba(255,77,148,0.6);
-  animation:popMsg .4s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+  overflow:hidden;
+  padding:18px 24px 20px;
+  border-radius:26px;
+  background:linear-gradient(145deg, rgba(46,14,62,0.88), rgba(19,14,48,0.9));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1.5px solid rgba(255,219,122,0.58);
+  color:#fff8ee;
+  box-shadow:
+    0 20px 46px rgba(0,0,0,0.48),
+    0 0 32px rgba(255,77,148,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.24);
 }
-@keyframes popMsg{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.love-toast::before{
+  content:'';
+  position:absolute;
+  top:-40%;
+  left:-30%;
+  width:160%;
+  height:160%;
+  background:radial-gradient(circle at 30% 20%, rgba(255,209,102,0.16), transparent 45%),
+             radial-gradient(circle at 80% 80%, rgba(255,77,148,0.16), transparent 45%);
+  pointer-events:none;
+}
+.toast-inner{
+  position:relative;
+  z-index:1;
+}
+.toast-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 12px;
+  margin-bottom:8px;
+  border-radius:999px;
+  background:rgba(255,209,102,0.14);
+  border:1px solid rgba(255,209,102,0.4);
+  color:#ffe8a3;
+  font-size:11.5px;
+  font-weight:800;
+}
+.toast-msg{
+  font-size:18.5px;
+  font-weight:900;
+  line-height:1.7;
+  text-shadow:0 2px 12px rgba(0,0,0,0.45);
+  transition:opacity .28s ease, transform .28s ease;
+}
+.toast-msg.swap{
+  opacity:0;
+  transform:translateY(8px);
+}
 
-.wait-text{margin-top:18px;font-size:15px;color:#ffd166;font-weight:700;line-height:1.9}
+.wait-text{
+  margin-top:14px;
+  font-size:15px;
+  color:var(--gold-soft);
+  font-weight:700;
+  line-height:1.9;
+}
 
+/* بطاقة الرسالة السرية عند الفتح */
 .secret-card{
   display:none;
+  position:relative;
   width:100%;
-  max-width:800px;
-  margin:20px auto 0;
-  padding:20px 14px;
+  max-width:820px;
+  margin:22px auto 0;
+  padding:32px 28px;
+  border-radius:28px;
+  background:linear-gradient(160deg, rgba(35,15,52,0.78), rgba(14,12,38,0.82));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1.5px solid rgba(255,209,102,0.48);
+  box-shadow:0 24px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,77,148,0.18);
   text-align:right;
   line-height:2.25;
   font-size:18px;
   color:#fff;
+  animation:smoothEnter 1s cubic-bezier(.22,1,.36,1);
 }
-.secret-card p{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(255,209,102,0.2)}
-.secret-card p:last-of-type{border-bottom:none}
-.sign{display:none;margin-top:24px;text-align:left;font-size:25px;font-weight:900;color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,0.6)}
+.secret-badge{
+  text-align:center;
+  margin-bottom:20px;
+  color:var(--gold);
+  font-size:19px;
+  font-weight:900;
+  text-shadow:0 0 18px rgba(255,209,102,0.45);
+}
+.secret-card p{
+  margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,209,102,0.18);
+}
+.secret-card p:last-of-type{border-bottom:none;margin-bottom:8px}
+.typing-cursor{
+  display:inline-block;
+  width:2.5px;
+  height:1.1em;
+  background:var(--gold);
+  margin-right:3px;
+  vertical-align:middle;
+  animation:blink .8s infinite;
+}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.sign{
+  display:none;
+  margin-top:22px;
+  text-align:left;
+  font-size:24px;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 18px rgba(255,209,102,0.6);
+}
 
-.pop{position:fixed;pointer-events:none;z-index:99;font-size:28px;animation:rise 1.6s ease-out forwards}
-@keyframes rise{0%{opacity:1;transform:translateY(0) scale(.5)}100%{opacity:0;transform:translateY(-220px) scale(1.6)}}
+.footer-note{
+  margin-top:26px;
+  font-size:12.5px;
+  color:#cbd5f5;
+  opacity:0.78;
+  font-weight:600;
+}
 
-@media(max-width:540px){
+.pop{
+  position:fixed;
+  pointer-events:none;
+  z-index:99;
+  font-size:26px;
+  animation:rise 1.7s ease-out forwards;
+}
+@keyframes rise{
+  0%{opacity:1;transform:translateY(0) scale(.55) rotate(0deg)}
+  100%{opacity:0;transform:translateY(-230px) scale(1.55) rotate(25deg)}
+}
+
+@media(max-width:560px){
+  .wrap{padding:22px 12px 185px}
+  .login-card{padding:30px 18px 26px;border-radius:26px}
+  .panel{padding:20px 14px;border-radius:22px}
+  .secret-card{padding:22px 16px;font-size:16.5px;line-height:2.1}
   .row-4{grid-template-columns:repeat(2,1fr);gap:10px}
-  .row-3{gap:10px}
+  .row-3{gap:8px}
   .card-num span{font-size:26px}
-  #login-screen h1,.header-banner h1{font-size:27px}
-  .royal-teddy{width:135px;height:135px;bottom:8px;left:8px}
+  #login-screen h1,.header-banner h1{font-size:26px}
+  .panel-title{font-size:16px}
+  .royal-snowman{width:128px;height:152px}
+  .snowman-wrap{bottom:6px;left:6px}
+  .snowman-hint{font-size:10.5px;padding:4px 10px}
 }
 </style>
 </head>
 <body>
 <div class="aurora"></div>
-<canvas id="stars"></canvas>
+<div class="frost-vignette"></div>
+<canvas id="snow-canvas"></canvas>
 
-<!-- الدبدوب الملكي الفخم مثبت تحت على الشمال -->
-<div class="royal-teddy" onclick="sayLove(event)" title="اضغطي عليا يا بنوتي 👑💖">
-  <svg viewBox="0 0 200 210" width="100%" height="100%">
-    <defs>
-      <radialGradient id="furGrad" cx="40%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#f3c68f"/>
-        <stop offset="65%" stop-color="#c88a4b"/>
-        <stop offset="100%" stop-color="#8d5524"/>
-      </radialGradient>
-      <radialGradient id="bellyGrad" cx="50%" cy="40%" r="60%">
-        <stop offset="0%" stop-color="#fff3e0"/>
-        <stop offset="100%" stop-color="#e6b88a"/>
-      </radialGradient>
-      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff3b0"/>
-        <stop offset="50%" stop-color="#ffd166"/>
-        <stop offset="100%" stop-color="#d4a373"/>
-      </linearGradient>
-      <radialGradient id="rubyGrad" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#ff8fa3"/>
-        <stop offset="55%" stop-color="#ff1e56"/>
-        <stop offset="100%" stop-color="#800f2f"/>
-      </radialGradient>
-    </defs>
+<!-- رجل الثلج الملكي لابس بلطو شتوي مثبت تحت على الشمال -->
+<div class="snowman-wrap">
+  <div class="snowman-hint">بحبك يا مامي الصغننة</div>
+  <div class="royal-snowman" id="snowman-btn" onclick="petSnowman(event)" title="بحبك يا مامي الصغننة">
+    <svg viewBox="0 0 220 260" width="100%" height="100%">
+      <defs>
+        <!-- تدرج الثلج -->
+        <radialGradient id="snowHead" cx="38%" cy="32%" r="72%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="68%" stop-color="#e9f6ff"/>
+          <stop offset="100%" stop-color="#b6d9f5"/>
+        </radialGradient>
+        <radialGradient id="snowBody" cx="40%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="62%" stop-color="#def1ff"/>
+          <stop offset="100%" stop-color="#9ec9ee"/>
+        </radialGradient>
+        <!-- تدرج البلطو الملكي -->
+        <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b5173d"/>
+          <stop offset="50%" stop-color="#800f2f"/>
+          <stop offset="100%" stop-color="#4a071b"/>
+        </linearGradient>
+        <linearGradient id="coatLapel" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c9184a"/>
+          <stop offset="100%" stop-color="#590d22"/>
+        </linearGradient>
+        <!-- فرو أبيض دافئ للبلطو -->
+        <linearGradient id="furTrim" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fffdf8"/>
+          <stop offset="100%" stop-color="#e4edf5"/>
+        </linearGradient>
+        <!-- كوفية -->
+        <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffd166"/>
+          <stop offset="50%" stop-color="#ffb703"/>
+          <stop offset="100%" stop-color="#e09f3e"/>
+        </linearGradient>
+        <!-- قبعة شتوية ملكية -->
+        <linearGradient id="hatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2b2d5c"/>
+          <stop offset="65%" stop-color="#151738"/>
+          <stop offset="100%" stop-color="#0b0c22"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff3b0"/>
+          <stop offset="50%" stop-color="#ffd166"/>
+          <stop offset="100%" stop-color="#d49b35"/>
+        </linearGradient>
+        <radialGradient id="rubyGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff8fa3"/>
+          <stop offset="55%" stop-color="#ff1e56"/>
+          <stop offset="100%" stop-color="#800f2f"/>
+        </radialGradient>
+        <linearGradient id="carrotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff9f43"/>
+          <stop offset="100%" stop-color="#e15f00"/>
+        </linearGradient>
+      </defs>
 
-    <!-- الأذنين -->
-    <g class="t-ear-l">
-      <circle cx="58" cy="58" r="24" fill="url(#furGrad)"/>
-      <circle cx="58" cy="58" r="13" fill="url(#bellyGrad)"/>
-    </g>
-    <g class="t-ear-r">
-      <circle cx="142" cy="58" r="24" fill="url(#furGrad)"/>
-      <circle cx="142" cy="58" r="13" fill="url(#bellyGrad)"/>
-    </g>
+      <!-- ظل ناعم تحت رجل الثلج -->
+      <ellipse cx="110" cy="242" rx="68" ry="12" fill="rgba(125,211,252,0.24)"/>
 
-    <!-- الجسم -->
-    <ellipse cx="100" cy="148" rx="46" ry="42" fill="url(#furGrad)"/>
-    <ellipse cx="100" cy="150" rx="28" ry="26" fill="url(#bellyGrad)"/>
+      <!-- الجزء السفلي من الجسم (ظاهر تحت البلطو) -->
+      <ellipse cx="110" cy="202" rx="54" ry="42" fill="url(#snowBody)"/>
 
-    <!-- الرأس -->
-    <circle cx="100" cy="86" r="44" fill="url(#furGrad)"/>
+      <!-- ذراع البلطو الشمال + كف بقفاز -->
+      <g transform="rotate(24 55 138)">
+        <rect x="26" y="128" width="44" height="22" rx="11" fill="url(#coatGrad)"/>
+        <rect x="24" y="126" width="12" height="26" rx="6" fill="url(#furTrim)"/>
+        <circle cx="20" cy="139" r="10" fill="#ffd166" stroke="#b07d2b" stroke-width="1.2"/>
+        <circle cx="24" cy="132" r="5" fill="#ffd166" stroke="#b07d2b" stroke-width="1"/>
+      </g>
 
-    <!-- التاج الملكي الذهبي -->
-    <g class="t-crown">
-      <path d="M74 44 L80 22 L92 34 L100 16 L108 34 L120 22 L126 44 Z" fill="url(#goldGrad)" stroke="#b07d2b" stroke-width="1.5" stroke-linejoin="round"/>
-      <rect x="74" y="42" width="52" height="6" rx="3" fill="url(#goldGrad)"/>
-      <circle cx="100" cy="34" r="3" fill="#ff1e56"/>
-      <circle cx="85" cy="37" r="2" fill="#00f5d4"/>
-      <circle cx="115" cy="37" r="2" fill="#00f5d4"/>
-    </g>
+      <!-- ذراع البلطو اليمين + كف بقفاز -->
+      <g transform="rotate(-24 165 138)">
+        <rect x="150" y="128" width="44" height="22" rx="11" fill="url(#coatGrad)"/>
+        <rect x="184" y="126" width="12" height="26" rx="6" fill="url(#furTrim)"/>
+        <circle cx="200" cy="139" r="10" fill="#ffd166" stroke="#b07d2b" stroke-width="1.2"/>
+        <circle cx="196" cy="132" r="5" fill="#ffd166" stroke="#b07d2b" stroke-width="1"/>
+      </g>
 
-    <!-- منطقة الفم والأنف -->
-    <ellipse cx="100" cy="98" rx="19" ry="14" fill="url(#bellyGrad)"/>
-    <!-- العيون اللامعة -->
-    <circle cx="84" cy="78" r="5.5" fill="#1a0b2e"/>
-    <circle cx="86" cy="76" r="2" fill="#fff"/>
-    <circle cx="116" cy="78" r="5.5" fill="#1a0b2e"/>
-    <circle cx="118" cy="76" r="2" fill="#fff"/>
-    <!-- الخدود -->
-    <ellipse cx="73" cy="90" rx="7.5" ry="4" fill="#ff4d94" opacity="0.65"/>
-    <ellipse cx="127" cy="90" rx="7.5" ry="4" fill="#ff4d94" opacity="0.65"/>
-    <!-- الأنف والابتسامة -->
-    <ellipse cx="100" cy="92" rx="6" ry="4" fill="#3e1f14"/>
-    <path d="M93 101 Q100 108 107 101" stroke="#3e1f14" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <!-- البلطو الشتوي الملكي -->
+      <path d="M72 108 Q110 100 148 108 L166 196 Q110 214 54 196 Z" fill="url(#coatGrad)" stroke="#4a071b" stroke-width="1.6"/>
+      <!-- ياقة وفتحة البلطو بالفرو الأبيض -->
+      <path d="M84 106 L110 132 L136 106" fill="none" stroke="url(#coatLapel)" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M74 107 Q110 124 146 107 Q140 122 110 126 Q80 122 74 107 Z" fill="url(#furTrim)"/>
+      <!-- حافة فرو سفلية للبلطو -->
+      <path d="M52 192 Q110 210 168 192 L166 202 Q110 220 54 202 Z" fill="url(#furTrim)"/>
+      <!-- خط منتصف البلطو وأزرار ذهبية -->
+      <rect x="106" y="118" width="8" height="82" rx="4" fill="#590d22" opacity="0.45"/>
+      <circle cx="98" cy="158" r="3.6" fill="url(#goldGrad)"/>
+      <circle cx="122" cy="158" r="3.6" fill="url(#goldGrad)"/>
+      <circle cx="98" cy="176" r="3.6" fill="url(#goldGrad)"/>
+      <circle cx="122" cy="176" r="3.6" fill="url(#goldGrad)"/>
+      <!-- حزام البلطو الذهبي -->
+      <path d="M62 166 Q110 174 158 166 L159 174 Q110 182 61 174 Z" fill="#4a071b" opacity="0.88"/>
+      <rect x="102" y="165" width="16" height="12" rx="3" fill="none" stroke="url(#goldGrad)" stroke-width="2.4"/>
+      <!-- جيوب جانبية دافئة -->
+      <path d="M68 180 L88 182 L86 192 L66 190 Z" fill="#590d22" opacity="0.7" stroke="rgba(255,209,102,0.45)" stroke-width="1"/>
+      <path d="M132 182 L152 180 L154 190 L134 192 Z" fill="#590d22" opacity="0.7" stroke="rgba(255,209,102,0.45)" stroke-width="1"/>
 
-    <!-- فيونكة ملكية -->
-    <path d="M100 124 L84 116 L84 132 Z" fill="#ff1e56"/>
-    <path d="M100 124 L116 116 L116 132 Z" fill="#ff1e56"/>
-    <circle cx="100" cy="124" r="4.5" fill="url(#goldGrad)"/>
+      <!-- القلب الياقوتي النابض -->
+      <g class="sm-heart">
+        <path d="M110 164 C110 164 89 150 89 138 C89 130 95 125 102 125 C106 125 109 128 110 131 C111 128 114 125 118 125 C125 125 131 130 131 138 C131 150 110 164 110 164 Z" fill="url(#rubyGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <path d="M95 135 C95 132 98 130 101 130" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+      </g>
 
-    <!-- القلب الياقوتي النابض -->
-    <g class="t-heart">
-      <path d="M100 174 C100 174 66 152 66 132 C66 120 76 112 87 112 C93 112 98 116 100 121 C102 116 107 112 113 112 C124 112 134 120 134 132 C134 152 100 174 100 174 Z" fill="url(#rubyGrad)" stroke="#ffd166" stroke-width="1.5"/>
-      <path d="M76 127 C76 122 81 119 85 119" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.75"/>
-    </g>
+      <!-- الكوفية الذهبية المتطايرة -->
+      <g class="sm-scarf-tail">
+        <path d="M120 106 L142 138 L128 143 L112 110 Z" fill="url(#scarfGrad)" stroke="#c97a00" stroke-width="1"/>
+        <line x1="128" y1="143" x2="128" y2="150" stroke="#fff3b0" stroke-width="2"/>
+        <line x1="133" y1="141" x2="134" y2="148" stroke="#fff3b0" stroke-width="2"/>
+        <line x1="138" y1="139" x2="140" y2="146" stroke="#fff3b0" stroke-width="2"/>
+      </g>
+      <path d="M74 102 Q110 116 146 102 Q149 112 142 117 Q110 128 78 117 Q71 112 74 102 Z" fill="url(#scarfGrad)" stroke="#c97a00" stroke-width="1.2"/>
+      <path d="M84 108 Q110 117 136 108" stroke="#ff4d94" stroke-width="3" fill="none" stroke-dasharray="6 6" stroke-linecap="round"/>
 
-    <!-- اليدين -->
-    <ellipse cx="64" cy="142" rx="14" ry="10" transform="rotate(-25 64 142)" fill="url(#furGrad)"/>
-    <ellipse cx="136" cy="142" rx="14" ry="10" transform="rotate(25 136 142)" fill="url(#furGrad)"/>
+      <!-- رأس رجل الثلج -->
+      <circle cx="110" cy="78" r="35" fill="url(#snowHead)"/>
+      <!-- لمعة ناعمة على الرأس -->
+      <ellipse cx="96" cy="64" rx="10" ry="5" fill="#fff" opacity="0.65" transform="rotate(-20 96 64)"/>
 
-    <!-- الرجلين -->
-    <ellipse cx="68" cy="186" rx="18" ry="12" fill="url(#furGrad)"/>
-    <ellipse cx="68" cy="186" rx="10" ry="6" fill="url(#bellyGrad)"/>
-    <ellipse cx="132" cy="186" rx="18" ry="12" fill="url(#furGrad)"/>
-    <ellipse cx="132" cy="186" rx="10" ry="6" fill="url(#bellyGrad)"/>
-  </svg>
+      <!-- العيون اللامعة -->
+      <circle cx="96" cy="74" r="4.6" fill="#18122b"/>
+      <circle cx="97.8" cy="72.2" r="1.7" fill="#fff"/>
+      <circle cx="124" cy="74" r="4.6" fill="#18122b"/>
+      <circle cx="125.8" cy="72.2" r="1.7" fill="#fff"/>
+
+      <!-- الخدود الوردية من السقعة -->
+      <ellipse cx="86" cy="84" rx="7" ry="4.2" fill="#ff6b9d" opacity="0.65"/>
+      <ellipse cx="134" cy="84" rx="7" ry="4.2" fill="#ff6b9d" opacity="0.65"/>
+
+      <!-- الأنف الجزرة -->
+      <path d="M108 78 L131 84 L108 88 Z" fill="url(#carrotGrad)" stroke="#c24d00" stroke-width="0.9" stroke-linejoin="round"/>
+      <line x1="115" y1="81" x2="114" y2="85" stroke="#c24d00" stroke-width="0.8" opacity="0.6"/>
+      <line x1="122" y1="82.5" x2="121" y2="85" stroke="#c24d00" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- ابتسامة دافئة -->
+      <path d="M97 93 Q110 103 123 93" stroke="#1f1533" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+      <!-- القبعة الملكية الشتوية -->
+      <g class="sm-hat">
+        <ellipse cx="110" cy="54" rx="40" ry="8.5" fill="url(#hatGrad)" stroke="#3e427d" stroke-width="1.2"/>
+        <path d="M84 53 L88 18 Q110 10 132 18 L136 53 Z" fill="url(#hatGrad)" stroke="#3e427d" stroke-width="1.2"/>
+        <!-- شريط ذهبي على القبعة -->
+        <path d="M85 45 Q110 51 135 45 L136 52 Q110 58 84 52 Z" fill="url(#goldGrad)"/>
+        <!-- ندفة ثلج ذهبية لامعة على القبعة -->
+        <g class="sm-pin">
+          <circle cx="124" cy="49" r="5" fill="#ff4d94" stroke="#fff3b0" stroke-width="1.2"/>
+          <text x="124" y="52.5" font-size="8" text-anchor="middle" fill="#fff">❄</text>
+        </g>
+        <!-- رشة ثلج فوق القبعة -->
+        <path d="M88 19 Q100 12 114 16 Q125 13 132 19 Q124 25 110 22 Q96 26 88 19 Z" fill="#f0f9ff" opacity="0.92"/>
+      </g>
+    </svg>
+  </div>
 </div>
 
 <div class="wrap">
+  <!-- ============ الشاشة الأولى ============ -->
   <div id="login-screen">
-    <div class="pill">👑 النسخة الملكية الفاخرة • 2027 👑</div>
-    <h1>أهلاً بيكي في مملكتنا</h1>
-    <p class="desc">يا بنوتي ويا مامي الثغنننه..<br>اكتبي باسوردنا السري عشان تدخلي عالمنا</p>
-    <input type="text" id="pass" placeholder="اكتبي الباسورد هنا...">
-    <button class="enter-btn" onclick="checkPass()">افتحي قلبي 💖</button>
-    <div id="err" class="error">الباسورد غلط يا روحي.. جربي تاني 😉</div>
+    <div class="login-card">
+      <div class="login-inner">
+        <div class="emblem-badge">❄️</div>
+        <div class="pill">👑 ليلة رأس السنة الملكية • 2027 🥂</div>
+        <h1>أهلاً بيكي في مملكتنا</h1>
+        <p class="desc">يا بنوتي ويا مامي الثغنننه..<br>اكتبي باسوردنا السري عشان تدخلي عالمنا الدافي في عز البرد ❄️💖</p>
+        <div class="pass-wrap" id="pass-wrap">
+          <input type="text" id="pass" placeholder="اكتبي الباسورد هنا...">
+        </div>
+        <button class="enter-btn" onclick="checkPass()">افتحي قلبي 💖❄️</button>
+        <div id="err" class="error">الباسورد غلط يا روحي.. جربي تاني 😉❄️</div>
+        <div class="login-date-note">✨ 31 ديسمبر 2026 • ليلة إتمام 3 سنين حب ✨</div>
+      </div>
+    </div>
   </div>
 
+  <!-- ============ الشاشة الثانية ============ -->
   <div id="main-screen">
     <div class="header-banner">
+      <div class="header-sub-pill">🥂 Happy New Year 2027 • 3 Years Together ❄️</div>
       <h1>🦋 قصر حبنا الأبدي • 2027 🦋</h1>
+      <p class="header-date">بداية حكايتنا: 31 ديسمبر 2023 • الساعة 11:50 م وللأبد يا روحي</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title" id="status-text">♾️ عدّاد حبنا شغال ومكمل مدى الحياة ♾️</div>
+      <div class="panel-title" id="status-text">♾️ عدّاد حبنا شغال ومكمل مدى الحياة ❄️</div>
       <div class="row-4">
         <div class="card-num"><span id="yrs">0</span><small>سنين</small></div>
         <div class="card-num"><span id="mos">0</span><small>شهور</small></div>
@@ -404,30 +961,57 @@ input:focus{
         <div class="card-num sec-card"><span id="mins">00</span><small>دقائق</small></div>
         <div class="card-num sec-card"><span id="secs">00</span><small>ثواني</small></div>
       </div>
-      <button class="magic-btn" onclick="sayLove(event)">اضغطي هنا يا بنوتي 💖✨</button>
-      <div id="love-toast" class="love-toast"></div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="year3-progress"></div>
+        </div>
+        <div class="progress-label" id="progress-label">جاري حساب رحلتنا لإتمام ٣ سنين حب...</div>
+      </div>
+
+      <div class="royal-btn-wrap">
+        <button class="magic-btn" onclick="sayLove(event)">
+          <span class="btn-gem">💎</span>
+          <span>اضغطي هنا يا بنوتي</span>
+          <span class="btn-gem">💖</span>
+        </button>
+      </div>
+      <div id="love-toast-slot" class="love-toast-slot">
+        <div id="love-toast" class="love-toast">
+          <div class="toast-inner">
+            <div class="toast-meta" id="toast-meta">✨ رسالة لقلبك • 1 / 10 ✨</div>
+            <div class="toast-msg" id="toast-msg"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div id="msg-countdown-box" class="panel">
-      <div class="panel-title" style="color:#ffd166">⏳ باقي على فتح رسالتك الخاصة يا بنوتي:</div>
+    <div id="msg-countdown-box" class="panel ice-panel">
+      <div class="panel-title" style="color:#bfe9ff">🥂 باقي على فتح رسالة رأس السنة ليكي يا بنوتي ❄️:</div>
       <div class="row-4">
-        <div class="card-num"><span id="cd-dys">00</span><small>أيام</small></div>
-        <div class="card-num"><span id="cd-hrs">00</span><small>ساعات</small></div>
-        <div class="card-num"><span id="cd-mins">00</span><small>دقائق</small></div>
-        <div class="card-num"><span id="cd-secs">00</span><small>ثواني</small></div>
+        <div class="card-num ice-card"><span id="cd-dys">00</span><small>أيام</small></div>
+        <div class="card-num ice-card"><span id="cd-hrs">00</span><small>ساعات</small></div>
+        <div class="card-num ice-card"><span id="cd-mins">00</span><small>دقائق</small></div>
+        <div class="card-num ice-card"><span id="cd-secs">00</span><small>ثواني</small></div>
       </div>
-      <p class="wait-text">هيتم إظهار الرسالة الخاصة بكي المكتوبة من قلبي لكي ستظهر بعد هذه المدة ❤️✨</p>
+      <p class="wait-text">ديت رسالة رأس السنة ليكي إنتي يا بنوتي.. وهتفتحلك الساعة 11:50 بالليل إن شاء الله ❤️✨</p>
     </div>
 
     <div id="secret-message" class="secret-card">
+      <div class="secret-badge">👑 رسالة ليلة رأس السنة • 3 سنين مع بعض ❄️❤️</div>
       <div id="typed-content"></div>
       <div id="sig" class="sign">حبيبك elmohands ❤️</div>
     </div>
+
+    <p class="footer-note">صُنع بحب لـ بنوتي ومامي الثغنننه ❄️👑 • سنة 2027 سعيدة علينا</p>
   </div>
 </div>
+
 <script>
-const startDate = new Date(2023, 11, 31, 0, 0, 0);
+// بداية العلاقة بحيث نتم ٣ سنين بالظبط النهارده 31 ديسمبر 2026 الساعة 11:50 م
+const startDate = new Date(2023, 11, 31, 23, 50, 0);
 const unlockDate = new Date(2026, 11, 31, 23, 50, 0);
+
 const paragraphs = [
   "يا بنوتي ويا روحي ويا ماميتوووو ومامي الثغنننه بتاعتي 🥹❤️ وإحنا بنودع سنة وبنستقبل سنة جديدة مع بعض، حبيت أكتبلك كلام طالع من قلبي ليكي لوحدك، كلام يمكن مهما وصفت مش هيوفي غلاوتك عندي.",
   "إنتي مش بس حبيبتي، إنتي بنتي الصغيرة اللي بخاف عليها من الهوا، وفي نفس الوقت مامي الثغنننه اللي بحس معاها بالأمان والحنية والدفا كله 🫂✨ وجودك في حياتي هو أحلى نعمة ربنا رزقني بيها، وضحكتك بتنسيني أي تعب أو ضغط في الدنيا.",
@@ -439,28 +1023,42 @@ const paragraphs = [
 ];
 
 let typingStarted = false;
+let celebrationFired = false;
+
 function typeMessage() {
   if (typingStarted) return;
   typingStarted = true;
   const container = document.getElementById('typed-content');
+  container.innerHTML = '';
+  const cursor = document.createElement('span');
+  cursor.className = 'typing-cursor';
+
   let pIdx = 0, cIdx = 0;
   let currentP = document.createElement('p');
   container.appendChild(currentP);
+  currentP.appendChild(cursor);
+
   function typeChar() {
     if (pIdx < paragraphs.length) {
       if (cIdx < paragraphs[pIdx].length) {
-        currentP.textContent += paragraphs[pIdx].charAt(cIdx);
+        cursor.insertAdjacentText('beforebegin', paragraphs[pIdx].charAt(cIdx));
         cIdx++;
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        setTimeout(typeChar, 30);
+        if (cIdx % 12 === 0) {
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+        setTimeout(typeChar, 28);
       } else {
-        pIdx++; cIdx = 0;
+        pIdx++;
+        cIdx = 0;
         if (pIdx < paragraphs.length) {
           currentP = document.createElement('p');
           container.appendChild(currentP);
-          setTimeout(typeChar, 250);
+          currentP.appendChild(cursor);
+          setTimeout(typeChar, 260);
         } else {
+          cursor.remove();
           document.getElementById('sig').style.display = 'block';
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
         }
       }
     }
@@ -483,6 +1081,8 @@ function updateCounters() {
   if (dys < 0) { dys += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); mos--; }
   if (mos < 0) { mos += 12; yrs--; }
 
+  if (yrs < 0) { yrs = 0; mos = 0; dys = 0; hrs = 0; mins = 0; secs = 0; }
+
   document.getElementById('yrs').innerText = yrs;
   document.getElementById('mos').innerText = mos;
   document.getElementById('wks').innerText = Math.floor(dys / 7);
@@ -491,18 +1091,29 @@ function updateCounters() {
   document.getElementById('mins').innerText = String(mins).padStart(2, '0');
   document.getElementById('secs').innerText = String(secs).padStart(2, '0');
 
-  if (yrs >= 3) {
-    document.getElementById('status-text').innerText = '👑 أتممنا ٣ سنوات من الحب ومكملين مدى الحياة 👑';
-  }
+  const statusText = document.getElementById('status-text');
+  const total3Years = unlockDate - startDate;
+  const elapsed = Math.max(0, now - startDate);
+  const pct = Math.min(100, (elapsed / total3Years) * 100);
+  document.getElementById('year3-progress').style.width = pct.toFixed(4) + '%';
 
   const diff = unlockDate - now;
   const cdBox = document.getElementById('msg-countdown-box');
   const msgBox = document.getElementById('secret-message');
+
   if (diff <= 0) {
+    statusText.innerText = '👑 أتممنا ٣ سنوات من الحب ومكملين مدى الحياة 👑';
+    document.getElementById('progress-label').innerText = '100% • كل سنة وإحنا سوا يا روحي 🥂💖';
     cdBox.style.display = 'none';
     msgBox.style.display = 'block';
+    if (!celebrationFired && document.getElementById('main-screen').style.display === 'block') {
+      celebrationFired = true;
+      launchCelebration();
+    }
     typeMessage();
   } else {
+    statusText.innerText = '♾️ عدّاد حبنا شغال ومكمل مدى الحياة • قربنا نتم ٣ سنين ❄️';
+    document.getElementById('progress-label').innerText = `أتممنا ${pct.toFixed(3)}% من رحلة الـ 3 سنوات الأولى ❄️❤️`;
     const totalSecs = Math.floor(diff / 1000);
     document.getElementById('cd-dys').innerText = String(Math.floor(totalSecs / 86400)).padStart(2, '0');
     document.getElementById('cd-hrs').innerText = String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, '0');
@@ -527,42 +1138,97 @@ const loveMsgs = [
   "🔟 بحبك فوق ما تتخيلي يا أجمل بنوتة في الكون ♾️❤️"
 ];
 
-function sayLove(e) {
-  const toast = document.getElementById('love-toast');
-  if (toast) {
-    toast.innerText = loveMsgs[clickIdx];
-    clickIdx = (clickIdx + 1) % loveMsgs.length;
-    toast.style.display = 'block';
-    toast.style.animation = 'none';
-    toast.offsetHeight;
-    toast.style.animation = 'popMsg .4s cubic-bezier(.34,1.56,.64,1)';
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4500);
-  }
-
-  const icons = ['💖','🧸','👑','✨','💎','🫂','❤️'];
-  const clientX = e && e.clientX ? e.clientX : window.innerWidth / 2;
-  const clientY = e && e.clientY ? e.clientY : window.innerHeight / 2;
-  for (let i = 0; i < 24; i++) {
+function burstIcons(clientX, clientY, count = 24) {
+  const icons = ['❄️','💖','☃️','👑','✨','💎','🫂','❤️'];
+  for (let i = 0; i < count; i++) {
     const el = document.createElement('div');
     el.className = 'pop';
     el.innerText = icons[Math.floor(Math.random() * icons.length)];
-    el.style.left = (clientX + (Math.random() * 190 - 95)) + 'px';
-    el.style.top = (clientY + (Math.random() * 50 - 25)) + 'px';
+    el.style.left = (clientX + (Math.random() * 200 - 100)) + 'px';
+    el.style.top = (clientY + (Math.random() * 55 - 28)) + 'px';
+    el.style.animationDuration = (1.35 + Math.random() * 0.65) + 's';
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1600);
+    setTimeout(() => el.remove(), 2100);
   }
+}
+
+function launchCelebration() {
+  for (let k = 0; k < 4; k++) {
+    setTimeout(() => {
+      burstIcons(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.55, 18);
+    }, k * 320);
+  }
+}
+
+function petSnowman(e) {
+  const sm = document.getElementById('snowman-btn');
+  if (sm) {
+    sm.classList.remove('jump');
+    void sm.offsetWidth;
+    sm.classList.add('jump');
+  }
+  const rect = sm ? sm.getBoundingClientRect() : null;
+  const clientX = e && e.clientX ? e.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+  const clientY = e && e.clientY ? e.clientY : (rect ? rect.top + rect.height / 2 : window.innerHeight / 2);
+  burstIcons(clientX, clientY, 26);
+}
+
+let msgSwapTimer;
+function sayLove(e) {
+  const slot = document.getElementById('love-toast-slot');
+  const msgEl = document.getElementById('toast-msg');
+  const metaEl = document.getElementById('toast-meta');
+  const num = clickIdx + 1;
+  const nextText = loveMsgs[clickIdx];
+  clickIdx = (clickIdx + 1) % loveMsgs.length;
+
+  if (slot && msgEl && metaEl) {
+    const isAlreadyOpen = slot.classList.contains('show');
+    clearTimeout(msgSwapTimer);
+    if (isAlreadyOpen) {
+      msgEl.classList.add('swap');
+      msgSwapTimer = setTimeout(() => {
+        metaEl.innerText = `✨ رسالة لقلبك • ${num} / ${loveMsgs.length} ❄️`;
+        msgEl.innerText = nextText;
+        msgEl.classList.remove('swap');
+      }, 170);
+    } else {
+      metaEl.innerText = `✨ رسالة لقلبك • ${num} / ${loveMsgs.length} ❄️`;
+      msgEl.innerText = nextText;
+      slot.classList.add('show');
+    }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      slot.classList.remove('show');
+    }, 6000);
+  }
+
+  const clientX = e && e.clientX ? e.clientX : window.innerWidth / 2;
+  const clientY = e && e.clientY ? e.clientY : window.innerHeight / 2;
+  burstIcons(clientX, clientY, 28);
 }
 
 function checkPass() {
   const raw = document.getElementById('pass').value.trim();
   const p = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   if (p === '4/7') {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('main-screen').style.display = 'block';
-    updateCounters();
+    const loginEl = document.getElementById('login-screen');
+    const mainEl = document.getElementById('main-screen');
+    loginEl.classList.add('leaving');
+    burstIcons(window.innerWidth / 2, window.innerHeight / 2, 28);
+    setTimeout(() => {
+      loginEl.style.display = 'none';
+      mainEl.style.display = 'block';
+      updateCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 380);
   } else {
-    document.getElementById('err').style.display = 'block';
+    const err = document.getElementById('err');
+    const wrap = document.getElementById('pass-wrap');
+    err.style.display = 'block';
+    wrap.classList.remove('shake');
+    void wrap.offsetWidth;
+    wrap.classList.add('shake');
   }
 }
 
@@ -573,22 +1239,68 @@ document.getElementById('pass').addEventListener('keypress', function(e) {
 updateCounters();
 setInterval(updateCounters, 1000);
 
-/* خلفية متحركة فخمة: جزيئات ذهبية + قلوب روز جولد + شهب */
-const c = document.getElementById('stars'), ctx = c.getContext('2d');
-let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
-window.onresize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+/* خلفية شتوية ملكية: تلج بيطير (❄️ + ندف بلورية) + نجوم ذهبية وقلوب + شهب */
+const canvas = document.getElementById('snow-canvas');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+});
 
-const pts = Array.from({length: 100}, () => ({
+const snowflakes = Array.from({ length: 85 }, () => {
+  const rand = Math.random();
+  return {
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: rand > 0.72 ? (Math.random() * 7 + 8) : (Math.random() * 2.8 + 1.2),
+    vy: Math.random() * 1.15 + 0.45,
+    vx: (Math.random() - 0.5) * 0.55,
+    swaySpeed: Math.random() * 0.02 + 0.008,
+    swayAmp: Math.random() * 0.7 + 0.25,
+    angle: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.02,
+    phase: Math.random() * Math.PI * 2,
+    kind: rand > 0.80 ? 'emoji' : (rand > 0.58 ? 'crystal' : 'dot'),
+    alpha: Math.random() * 0.55 + 0.35
+  };
+});
+
+const sparkles = Array.from({ length: 42 }, () => ({
   x: Math.random() * w,
   y: Math.random() * h,
-  r: Math.random() * 2.3 + 0.7,
-  vy: -(Math.random() * 0.6 + 0.15),
-  vx: (Math.random() - 0.5) * 0.3,
-  type: Math.random() > 0.8 ? 'heart' : (Math.random() > 0.45 ? 'gold' : 'rose'),
-  alpha: Math.random() * 0.65 + 0.3
+  r: Math.random() * 2.1 + 0.7,
+  vy: -(Math.random() * 0.45 + 0.12),
+  vx: (Math.random() - 0.5) * 0.22,
+  type: Math.random() > 0.76 ? 'heart' : (Math.random() > 0.45 ? 'gold' : 'rose'),
+  alpha: Math.random() * 0.55 + 0.22
 }));
 
 let shootingStar = null;
+
+function drawCrystalFlake(x, y, radius, angle, alpha) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.strokeStyle = `rgba(220, 244, 255, ${alpha})`;
+  ctx.lineWidth = Math.max(0.9, radius * 0.11);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    ctx.rotate(Math.PI / 3);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -radius);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -radius * 0.62);
+    ctx.lineTo(-radius * 0.28, -radius * 0.82);
+    ctx.moveTo(0, -radius * 0.62);
+    ctx.lineTo(radius * 0.28, -radius * 0.82);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
 function drawHeart(x, y, size, alpha) {
   ctx.save();
@@ -603,31 +1315,72 @@ function drawHeart(x, y, size, alpha) {
   ctx.restore();
 }
 
+let t = 0;
 function draw() {
   ctx.clearRect(0, 0, w, h);
+  t += 1;
 
-  pts.forEach(p => {
+  // نجوم وقلوب ذهبية وروز جولد
+  sparkles.forEach(p => {
     if (p.type === 'heart') {
       drawHeart(p.x, p.y, p.r * 0.55, p.alpha);
     } else {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.type === 'gold' ? `rgba(255,209,102,${p.alpha})` : `rgba(255,77,148,${p.alpha})`;
+      ctx.fillStyle = p.type === 'gold'
+        ? `rgba(255, 209, 102, ${p.alpha})`
+        : `rgba(255, 77, 148, ${p.alpha})`;
       ctx.fill();
     }
     p.y += p.vy;
     p.x += p.vx;
-    if (p.y < -15) { p.y = h + 15; p.x = Math.random() * w; }
-    if (p.x < 0) p.x = w;
-    if (p.x > w) p.x = 0;
+    if (p.y < -16) { p.y = h + 16; p.x = Math.random() * w; }
+    if (p.x < -10) p.x = w + 10;
+    if (p.x > w + 10) p.x = -10;
   });
 
-  if (!shootingStar && Math.random() < 0.009) {
-    shootingStar = { x: Math.random() * w, y: Math.random() * (h * 0.4), len: 100, speed: 13, alpha: 1 };
+  // تلج متساقط ومتطاير
+  snowflakes.forEach(f => {
+    f.phase += f.swaySpeed;
+    f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
+    f.y += f.vy;
+    f.angle += f.spin;
+
+    if (f.kind === 'emoji') {
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.angle * 0.7);
+      ctx.font = `${Math.round(f.r)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('❄️', 0, 0);
+      ctx.restore();
+    } else if (f.kind === 'crystal') {
+      drawCrystalFlake(f.x, f.y, f.r, f.angle, f.alpha);
+    } else {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(235, 248, 255, ${f.alpha})`;
+      ctx.fill();
+    }
+
+    if (f.y > h + 24) { f.y = -24; f.x = Math.random() * w; }
+    if (f.x < -24) f.x = w + 24;
+    if (f.x > w + 24) f.x = -24;
+  });
+
+  // شهاب ذهبي ناعم
+  if (!shootingStar && Math.random() < 0.008) {
+    shootingStar = { x: Math.random() * w * 0.8, y: Math.random() * (h * 0.35), len: 110, speed: 12, alpha: 1 };
   }
   if (shootingStar) {
-    const grad = ctx.createLinearGradient(shootingStar.x, shootingStar.y, shootingStar.x - shootingStar.len, shootingStar.y + shootingStar.len * 0.5);
-    grad.addColorStop(0, `rgba(255, 209, 102, ${shootingStar.alpha})`);
+    const grad = ctx.createLinearGradient(
+      shootingStar.x, shootingStar.y,
+      shootingStar.x - shootingStar.len, shootingStar.y + shootingStar.len * 0.5
+    );
+    grad.addColorStop(0, `rgba(255, 232, 163, ${shootingStar.alpha})`);
+    grad.addColorStop(0.5, `rgba(191, 233, 255, ${shootingStar.alpha * 0.7})`);
     grad.addColorStop(1, 'rgba(255, 77, 148, 0)');
     ctx.strokeStyle = grad;
     ctx.lineWidth = 2.2;
@@ -637,7 +1390,7 @@ function draw() {
     ctx.stroke();
     shootingStar.x += shootingStar.speed;
     shootingStar.y -= shootingStar.speed * 0.5;
-    shootingStar.alpha -= 0.025;
+    shootingStar.alpha -= 0.024;
     if (shootingStar.alpha <= 0) shootingStar = null;
   }
 
@@ -647,3 +1400,4 @@ draw();
 </script>
 </body>
 </html>
+
